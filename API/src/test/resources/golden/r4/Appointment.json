@@ -1,0 +1,28 @@
+[ {
+  "resourceType" : "Appointment",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Appointment" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3301"
+  } ],
+  "status" : "fulfilled",
+  "specialty" : [ {
+    "coding" : [ {
+      "code" : "394814009",
+      "display" : "General practice"
+    } ],
+    "text" : "General practice"
+  } ],
+  "appointmentType" : {
+    "coding" : [ {
+      "system" : "http://terminology.hl7.org/CodeSystem/v2-0276",
+      "display" : "Routine"
+    } ],
+    "text" : "Routine"
+  },
+  "start" : "2022-05-10T14:20:00.000+01:00",
+  "end" : "2022-05-10T14:32:00.000+01:00"
+} ]

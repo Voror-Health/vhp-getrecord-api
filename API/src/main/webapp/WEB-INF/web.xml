@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!--
+        ===== API SERVLET =====
+        Mapped to /* as before, so the endpoint paths are unchanged:
+            POST /patient/$getstructuredrecord                       (FHIR STU3 / CareConnect bundle)
+            GET  /openehr/compositions/{nhsNumber}[/{encounterId}]   (openEHR RM compositions)
+            GET  /api/v2/ontologies/nhs/objects/...                  (Palantir OntologyObjectV2 emulation)
+            GET  /api/v2/ontologies/nhs/object-types[/{objectType}]
+        The Jersey init-params (endpoint packages, JacksonFeature, Keycloak CustomRolesAllowedFeature, swagger listing)
+        moved into JerseyApplication.
+    -->
+    <servlet>
+        <servlet-name>GetRecord API</servlet-name>
+        <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+        <init-param>
+            <param-name>jakarta.ws.rs.Application</param-name>
+            <param-value>org.endeavourhealth.getFHIRRecordAPI.api.framework.JerseyApplication</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>GetRecord API</servlet-name>
+        <url-pattern>/*</url-pattern>
+    </servlet-mapping>
+
+    <!--
+        The original's "Public Resources" servlet (/public/*) only served common/api's WellKnownEndpoint, i.e. the
+        Keycloak client config for a browser login. There is no Keycloak any more and this API has no front end, so it
+        is not ported.
+    -->
+
+    <!-- ===== STARTUP ===== -->
+    <!--
+        Application id used to look up config (ConfigManager and the Casdoor valve both read
+        SELECT ... FROM config WHERE app_id = 'fhir-record-api', falling back to 'global'). Same app_id as the
+        original. Rows used: auth (Casdoor), datasteward, run_mode, cors (optional), and the db_subscriber rows of the
+        projects' config names - see README.md.
+    -->
+    <context-param>
+        <param-name>app_id</param-name>
+        <param-value>fhir-record-api</param-value>
+    </context-param>
+
+    <!--
+        Casdoor authentication (META-INF/context.xml) replaces Keycloak (whose valve was already disabled in the
+        original, which validated tokens itself in ExternalAPIAccessFilter). Every path needs a Casdoor token
+        ("Authorization: Bearer <token>") and the vhp_getrecord_api role; the valve checks the role on /api/* only,
+        PathRoleFilter (below) on every path.
+    -->
+    <context-param>
+        <param-name>protected_paths</param-name>
+        <param-value>/</param-value>
+    </context-param>
+    <context-param>
+        <param-name>required_roles</param-name>
+        <param-value>vhp_getrecord_api</param-value>
+    </context-param>
+
+    <listener>
+        <listener-class>org.endeavourhealth.getFHIRRecordAPI.api.framework.StartupConfig</listener-class>
+    </listener>
+    <listener>
+        <listener-class>org.endeavourhealth.getFHIRRecordAPI.api.framework.MetricsContextListener</listener-class>
+    </listener>
+
+    <!-- ===== FILTERS (run in this order) ===== -->
+
+    <filter>
+        <filter-name>CorsFilter</filter-name>
+        <filter-class>org.endeavourhealth.getFHIRRecordAPI.api.framework.CORSFilter</filter-class>
+    </filter>
+    <filter-mapping>
+        <filter-name>CorsFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!-- Casdoor role for every path of the API servlet (the valve only role-checks /api/*) -->
+    <filter>
+        <filter-name>GetRecordRoles</filter-name>
+        <filter-class>org.endeavourhealth.getFHIRRecordAPI.api.framework.PathRoleFilter</filter-class>
+        <init-param>
+            <param-name>roles</param-name>
+            <param-value>vhp_getrecord_api</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>GetRecordRoles</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <!--
+        User Manager access to the fhir-record-api application (via DataSteward), and the user_id header the
+        endpoints read (the Casdoor user name; a caller-sent user_id is replaced).
+    -->
+    <filter>
+        <filter-name>ExternalApiAccessFilter</filter-name>
+        <filter-class>org.endeavourhealth.getFHIRRecordAPI.api.framework.ExternalAPIAccessFilter</filter-class>
+        <init-param>
+            <param-name>app_name</param-name>
+            <param-value>fhir-record-api</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>ExternalApiAccessFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>instrumentedFilter</filter-name>
+        <filter-class>io.dropwizard.metrics.servlet6.InstrumentedFilter</filter-class>
+        <init-param>
+            <param-name>name-prefix</param-name>
+            <param-value>EDS-UI</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>instrumentedFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+
+    <filter>
+        <filter-name>httpHeaderSecurity</filter-name>
+        <filter-class>org.apache.catalina.filters.HttpHeaderSecurityFilter</filter-class>
+        <async-supported>true</async-supported>
+        <init-param>
+            <param-name>hstsEnabled</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>hstsMaxAgeSeconds</param-name>
+            <param-value>31536000</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>httpHeaderSecurity</filter-name>
+        <url-pattern>/*</url-pattern>
+        <dispatcher>REQUEST</dispatcher>
+    </filter-mapping>
+
+    <security-role>
+        <role-name>vhp_getrecord_api</role-name>
+    </security-role>
+
+    <session-config>
+        <session-timeout>60</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>true</secure>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
+</web-app>

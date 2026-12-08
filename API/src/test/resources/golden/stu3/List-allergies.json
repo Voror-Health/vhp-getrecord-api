@@ -1,0 +1,23 @@
+{
+  "resourceType" : "List",
+  "meta" : {
+    "profile" : [ "https://fhir.nhs.uk/STU3/StructureDefinition/CareConnect-GPC-List-1" ]
+  },
+  "status" : "current",
+  "mode" : "snapshot",
+  "title" : "Active Allergies",
+  "code" : {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "886921000000105",
+      "display" : "Allergies and adverse reaction"
+    } ]
+  },
+  "date" : "NOW",
+  "orderedBy" : {
+    "coding" : [ {
+      "system" : "http://hl7.org/fhir/list-order",
+      "code" : "event-date"
+    } ]
+  }
+}

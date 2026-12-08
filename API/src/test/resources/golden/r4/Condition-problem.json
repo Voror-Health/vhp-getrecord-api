@@ -1,0 +1,42 @@
+[ {
+  "resourceType" : "Condition",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Condition" ]
+  },
+  "extension" : [ {
+    "url" : "http://endeavourhealth.org/fhir/StructureDefinition/primarycare-problem-significance-extension",
+    "valueCodeableConcept" : {
+      "coding" : [ {
+        "system" : "http://endeavourhealth.org/fhir/ValueSet/primarycare-problem-significance",
+        "display" : "Diabetes reviewed annually"
+      } ]
+    }
+  } ],
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "2001"
+  } ],
+  "clinicalStatus" : {
+    "coding" : [ {
+      "system" : "http://terminology.hl7.org/CodeSystem/condition-clinical",
+      "code" : "active"
+    } ]
+  },
+  "category" : [ {
+    "coding" : [ {
+      "system" : "http://terminology.hl7.org/CodeSystem/condition-category",
+      "code" : "problem-list-item",
+      "display" : "Problem list Item"
+    } ]
+  } ],
+  "code" : {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "44054006",
+      "display" : "Type 2 diabetes mellitus"
+    } ],
+    "text" : "Type 2 diabetes mellitus"
+  },
+  "onsetDateTime" : "2012-03-04T00:00:00+00:00"
+} ]

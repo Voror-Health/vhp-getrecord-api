@@ -1,0 +1,23 @@
+[ {
+  "resourceType" : "List",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-List" ]
+  },
+  "status" : "current",
+  "mode" : "snapshot",
+  "title" : "VisitDiagnosis",
+  "code" : {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "717711000000103",
+      "display" : "Problems"
+    } ]
+  },
+  "date" : "NOW",
+  "orderedBy" : {
+    "coding" : [ {
+      "system" : "http://hl7.org/fhir/list-order",
+      "code" : "event-date"
+    } ]
+  }
+} ]

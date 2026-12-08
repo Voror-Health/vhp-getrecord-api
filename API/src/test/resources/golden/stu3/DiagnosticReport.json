@@ -1,0 +1,25 @@
+{
+  "resourceType" : "DiagnosticReport",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-DiagnosticReport-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3201"
+  } ],
+  "status" : "final",
+  "category" : {
+    "text" : "Haematology"
+  },
+  "code" : {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "26604007",
+      "display" : "Full blood count"
+    } ]
+  },
+  "effectivePeriod" : {
+    "start" : "2022-04-05T00:00:00+01:00"
+  }
+}

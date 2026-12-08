@@ -1,0 +1,37 @@
+[ {
+  "resourceType" : "Practitioner",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Practitioner" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.nhs.uk/Id/sds-user-id"
+  }, {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "5001"
+  } ],
+  "name" : [ {
+    "use" : "usual",
+    "family" : "Dr Jo Bloggs"
+  } ]
+}, {
+  "resourceType" : "PractitionerRole",
+  "id" : "UUID-2",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-PractitionerRole" ]
+  },
+  "practitioner" : {
+    "reference" : "Practitioner/UUID-1"
+  },
+  "organization" : {
+    "display" : "7001"
+  },
+  "code" : [ {
+    "coding" : [ {
+      "system" : "https://fhir.hl7.org.uk/STU3/CodeSystem/CareConnect-SDSJobRoleName-1",
+      "code" : "R0260",
+      "display" : "General Medical Practitioner"
+    } ],
+    "text" : "General Medical Practitioner"
+  } ]
+} ]

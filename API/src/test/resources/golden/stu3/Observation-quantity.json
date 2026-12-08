@@ -1,0 +1,53 @@
+{
+  "resourceType" : "Observation",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.nhs.uk/STU3/StructureDefinition/CareConnect-GPC-Observation-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "2101"
+  } ],
+  "status" : "final",
+  "category" : [ {
+    "coding" : [ {
+      "system" : "http://endhealth.info/im#VSET_VitalSigns",
+      "code" : "laboratory",
+      "display" : "Laboratory"
+    } ],
+    "text" : "Laboratory"
+  } ],
+  "code" : {
+    "coding" : [ {
+      "extension" : [ {
+        "url" : "descriptionDisplay",
+        "valueString" : "Serum HbA1c level"
+      } ],
+      "system" : "http://snomed.info/sct",
+      "code" : "1022191000000100"
+    } ]
+  },
+  "effectivePeriod" : {
+    "start" : "2022-04-05T09:35:00+01:00"
+  },
+  "valueQuantity" : {
+    "value" : 7.4,
+    "unit" : "mmol/L",
+    "system" : "http://unitsofmeasure.org",
+    "code" : "mmol/L"
+  },
+  "referenceRange" : [ {
+    "low" : {
+      "value" : 4,
+      "unit" : "mmol/L",
+      "system" : "http://unitsofmeasure.org",
+      "code" : "mmol/L"
+    },
+    "high" : {
+      "value" : 6,
+      "unit" : "mmol/L",
+      "system" : "http://unitsofmeasure.org",
+      "code" : "mmol/L"
+    }
+  } ]
+}

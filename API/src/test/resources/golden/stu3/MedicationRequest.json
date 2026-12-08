@@ -1,0 +1,33 @@
+{
+  "resourceType" : "MedicationRequest",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-MedicationRequest-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "4101"
+  } ],
+  "status" : "active",
+  "intent" : "order",
+  "authoredOn" : "2019-02-01T00:00:00+00:00",
+  "dosageInstruction" : [ {
+    "text" : "One tablet twice a day"
+  } ],
+  "dispenseRequest" : {
+    "quantity" : {
+      "extension" : [ {
+        "url" : "https://fhir.hl7.org.uk/STU3/StructureDefinition/Extension-CareConnect-MedicationQuantityText-1",
+        "valueString" : "tablet"
+      } ],
+      "value" : 56,
+      "unit" : "tablet"
+    },
+    "expectedSupplyDuration" : {
+      "value" : 28,
+      "unit" : "days",
+      "system" : "http://unitsofmeasure.org",
+      "code" : "d"
+    }
+  }
+}

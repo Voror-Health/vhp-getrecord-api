@@ -1,0 +1,18 @@
+[ {
+  "resourceType" : "Organization",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Organization" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.nhs.uk/Id/ods-organization-code",
+    "value" : "F84001"
+  }, {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "7001"
+  } ],
+  "name" : "Riverside Medical Centre",
+  "address" : [ {
+    "postalCode" : "E1 6AN"
+  } ]
+} ]

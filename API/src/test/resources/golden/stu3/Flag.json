@@ -1,0 +1,29 @@
+{
+  "resourceType" : "Flag",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-Flag-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3701"
+  } ],
+  "status" : "active",
+  "category" : {
+    "coding" : [ {
+      "system" : "http://terminology.hl7.org/CodeSystem/flag-category",
+      "code" : "alert",
+      "display" : "Alert"
+    } ]
+  },
+  "code" : {
+    "coding" : [ {
+      "code" : "alert",
+      "display" : "Hard of hearing: face the patient when speaking"
+    } ],
+    "text" : "Hard of hearing: face the patient when speaking"
+  },
+  "period" : {
+    "start" : "2019-01-08T00:00:00+00:00"
+  }
+}

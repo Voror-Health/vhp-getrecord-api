@@ -1,0 +1,34 @@
+{
+  "resourceType" : "Observation",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.nhs.uk/STU3/StructureDefinition/CareConnect-GPC-Observation-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "2102"
+  } ],
+  "status" : "final",
+  "category" : [ {
+    "coding" : [ {
+      "system" : "http://endhealth.info/im#VSET_VitalSigns",
+      "code" : "laboratory",
+      "display" : "Laboratory"
+    } ],
+    "text" : "Laboratory"
+  } ],
+  "code" : {
+    "coding" : [ {
+      "extension" : [ {
+        "url" : "descriptionDisplay",
+        "valueString" : "Non-smoker"
+      } ],
+      "system" : "http://snomed.info/sct",
+      "code" : "8392000",
+      "display" : "Non-smoker"
+    } ]
+  },
+  "effectivePeriod" : {
+    "start" : "2022-04-05T09:35:00+01:00"
+  }
+}

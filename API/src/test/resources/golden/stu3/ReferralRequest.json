@@ -1,0 +1,24 @@
+{
+  "resourceType" : "ReferralRequest",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-ReferralRequest-1" ]
+  },
+  "status" : "active",
+  "intent" : "order",
+  "authoredOn" : "2022-06-01T00:00:00+01:00",
+  "specialty" : {
+    "coding" : [ {
+      "system" : "http://orionhealth.com/fhir/apps/specialties",
+      "code" : "394579002",
+      "display" : "Cardiology"
+    } ]
+  },
+  "reasonCode" : [ {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "3457005",
+      "display" : "Patient referral"
+    } ]
+  } ]
+}

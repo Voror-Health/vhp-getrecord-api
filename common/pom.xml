@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.endeavourhealth.getrecord</groupId>
+        <artifactId>vhp-getrecord-api</artifactId>
+        <version>2.0-SNAPSHOT</version>
+    </parent>
+
+    <!-- DAL (compassV2 over JDBC), the *Full / *Result / *Summary models and the openEHR RM models -->
+    <artifactId>common</artifactId>
+
+    <dependencies>
+        <!--
+            Endeavour libraries, unchanged. common core is kept for EnterpriseConnector (JDBCDAL opens the subscriber
+            database of a project's config name with it, reading the same db_subscriber config rows as before). Its
+            web-tier, Keycloak adapter and Jersey 2 pieces are excluded.
+        -->
+        <dependency>
+            <groupId>org.endeavourhealth.configmanager</groupId>
+            <artifactId>configmanager</artifactId>
+            <exclusions>
+                <exclusion><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId></exclusion>
+                <exclusion><groupId>javax.servlet</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>org.endeavourhealth.common</groupId>
+            <artifactId>cache</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.endeavourhealth.common</groupId>
+            <artifactId>core</artifactId>
+            <exclusions>
+                <!-- PostgreSQL driver: added back below as runtime (ConnectionManager.isPostgreSQL links to it) -->
+                <exclusion><groupId>org.postgresql</groupId><artifactId>postgresql</artifactId></exclusion>
+                <!-- Connector/J 8.0.19 (Endeavour BOM); replaced by mysql-connector-j 8.4 below, never both -->
+                <exclusion><groupId>mysql</groupId><artifactId>mysql-connector-java</artifactId></exclusion>
+                <exclusion><groupId>javax.servlet</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.keycloak</groupId><artifactId>keycloak-adapter-core</artifactId></exclusion>
+                <exclusion><groupId>org.keycloak</groupId><artifactId>keycloak-adapter-spi</artifactId></exclusion>
+                <exclusion><groupId>org.keycloak</groupId><artifactId>keycloak-tomcat8-adapter</artifactId></exclusion>
+                <exclusion><groupId>org.endeavourhealth.common</groupId><artifactId>api</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.core</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.containers</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.media</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.bundles.repackaged</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.hk2</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.hk2.external</groupId><artifactId>*</artifactId></exclusion>
+                <!--
+                    Endeavour's DSTU2 FHIR model bundles its own org.hl7.fhir.instance.model.api.IBaseResource, which
+                    shadows HAPI 3.8's and breaks encoding (NoSuchMethodError getStructureFhirVersionEnum). The original
+                    excluded it too (from common api); nothing on this app's path (EnterpriseConnector) uses it.
+                -->
+                <exclusion><groupId>me.fhir</groupId><artifactId>fhir-dstu2</artifactId></exclusion>
+                <!-- JAXB RI 2.3.0 fails on Java 11+; the API module adds jaxb-impl 2.3.9 -->
+                <exclusion><groupId>com.sun.xml.bind</groupId><artifactId>jaxb-impl</artifactId></exclusion>
+                <exclusion><groupId>com.sun.xml.bind</groupId><artifactId>jaxb-core</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <!--
+            EnterpriseConnector -> ConnectionManager.isPostgreSQL() links to org.postgresql.jdbc.PgConnection, so the
+            driver has to be on the classpath even though every database is MySQL (AGENTS.md section 6).
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.endeavourhealth.common</groupId>
+            <artifactId>utility</artifactId>
+            <exclusions>
+                <exclusion><groupId>javax.servlet</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.core</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.containers</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.jersey.media</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.hk2</groupId><artifactId>*</artifactId></exclusion>
+                <exclusion><groupId>org.glassfish.hk2.external</groupId><artifactId>*</artifactId></exclusion>
+            </exclusions>
+        </dependency>
+        <!-- the compassV2 databases are MySQL 8.4 -->
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+        </dependency>
+        <!-- S3Filer (unused by the endpoints, kept as in the original); came through core's AWS SDK before -->
+        <dependency>
+            <groupId>com.amazonaws</groupId>
+            <artifactId>aws-java-sdk-s3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>net.sf.trove4j</groupId>
+            <artifactId>trove4j</artifactId>
+            <version>3.0.3</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+        </dependency>
+
+        <!-- the original's JUnit 4 tests run unchanged on the vintage engine -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.vintage</groupId>
+            <artifactId>junit-vintage-engine</artifactId>
+            <version>${junit5.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+</project>
