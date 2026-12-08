@@ -1,0 +1,36 @@
+{
+  "resourceType" : "Immunization",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.nhs.uk/STU3/StructureDefinition/CareConnect-GPC-Immunization-1" ]
+  },
+  "extension" : [ {
+    "url" : "https://fhir.nhs.uk/STU3/StructureDefinition/Extension-CareConnect-GPC-DateRecorded-1",
+    "valueDateTime" : "2021-10-12T00:00:00+01:00"
+  }, {
+    "url" : "https://fhir.hl7.org.uk/STU3/StructureDefinition/Extension-CareConnect-VaccinationProcedure-1",
+    "valueCodeableConcept" : {
+      "coding" : [ {
+        "system" : "http://snomed.info/sct",
+        "code" : "86198006",
+        "display" : "Influenza vaccination"
+      } ]
+    }
+  } ],
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3101"
+  } ],
+  "status" : "completed",
+  "vaccineCode" : {
+    "text" : "Influenza vaccination"
+  },
+  "date" : "2021-10-12T00:00:00+01:00",
+  "explanation" : {
+    "reason" : [ {
+      "coding" : [ {
+        "system" : "http://snomed.info/sct"
+      } ]
+    } ]
+  }
+}

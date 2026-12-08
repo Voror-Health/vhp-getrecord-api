@@ -1,0 +1,76 @@
+[ {
+  "resourceType" : "Patient",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Patient" ]
+  },
+  "extension" : [ {
+    "url" : "http://hl7.org/fhir/StructureDefinition/patient-religion",
+    "valueCodeableConcept" : {
+      "text" : "Church of England"
+    }
+  }, {
+    "url" : "https://fhir.hl7.org.uk/StructureDefinition/Extension-UKCore-EthnicCategory",
+    "valueCodeableConcept" : {
+      "text" : "White British"
+    }
+  } ],
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "1001"
+  }, {
+    "system" : "https://fhir.nhs.uk/Id/nhs-number",
+    "value" : "9434765919"
+  } ],
+  "name" : [ {
+    "family" : "TESTPATIENT",
+    "given" : [ "ALEX" ],
+    "prefix" : [ "Ms" ]
+  } ],
+  "telecom" : [ {
+    "system" : "phone",
+    "value" : "07700 900123",
+    "use" : "mobile"
+  }, {
+    "system" : "phone",
+    "value" : "020 7946 0000",
+    "use" : "work"
+  }, {
+    "system" : "email",
+    "value" : "test.patient@example.com",
+    "use" : "home"
+  } ],
+  "birthDate" : "1950-12-14",
+  "address" : [ {
+    "line" : [ "1 Test Street", "Flat 2" ],
+    "city" : "London",
+    "postalCode" : "E1 6AN"
+  } ],
+  "communication" : [ {
+    "language" : {
+      "coding" : [ {
+        "system" : "urn:ietf:bcp:47",
+        "code" : "en",
+        "display" : "English"
+      } ]
+    }
+  } ]
+}, {
+  "resourceType" : "EpisodeOfCare",
+  "id" : "UUID-2",
+  "status" : "active",
+  "type" : [ {
+    "coding" : [ {
+      "system" : "http://endeavourhealth.org/fhir/CodeSystem/episode-of-care-type",
+      "code" : "gp-registration",
+      "display" : "GP registration"
+    } ],
+    "text" : "GP registration"
+  } ],
+  "patient" : {
+    "reference" : "Patient/UUID-1"
+  },
+  "period" : {
+    "start" : "2010-01-15T00:00:00+00:00"
+  }
+} ]

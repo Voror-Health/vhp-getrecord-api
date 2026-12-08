@@ -1,0 +1,14 @@
+[ {
+  "resourceType" : "Medication",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Medication" ]
+  },
+  "code" : {
+    "coding" : [ {
+      "system" : "https://dmd.nhs.uk",
+      "code" : "325278007",
+      "display" : "Metformin 500mg tablets"
+    } ]
+  }
+} ]

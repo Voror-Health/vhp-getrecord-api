@@ -1,0 +1,16 @@
+{
+  "resourceType" : "List",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-List-1" ]
+  },
+  "status" : "current",
+  "mode" : "snapshot",
+  "title" : "Miscellaneous record",
+  "date" : "NOW",
+  "orderedBy" : {
+    "coding" : [ {
+      "system" : "http://hl7.org/fhir/list-order",
+      "code" : "event-date"
+    } ]
+  }
+}

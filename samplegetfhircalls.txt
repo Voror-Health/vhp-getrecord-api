@@ -1,0 +1,75 @@
+V2 API GetFHIR
+curl --insecure -X POST "https://demo.discoverydataservice.net:8443/getfhirapi/patient/\$getstructuredrecord" -H "Authorization: Bearer <TOKEN>" -H "Content-Type: application/json" \
+-d '{
+        "meta": {
+		"profile": [
+		"https://fhir.hl7.org.uk/STU3/OperationDefinition/CareConnect-GetStructuredRecord-Operation-1"
+    ]
+	},
+	"resourceType": "Parameters",
+    "parameter": [
+	{
+        "name": "patientNHSNumber",
+        "valueIdentifier": {
+          "system": "https://fhir.hl7.org.uk/Id/nhs-number",
+          "value": "8010502928"
+        }
+      },
+      {
+        "name": "patientDOB",
+        "valueIdentifier": {
+          "system": "https://fhir.hl7.org.uk/Id/dob",
+          "value": "1950-12-14"
+        }
+      }
+    ]
+}'
+
+V2 API Palantir get patient
+# Get patient object (flattened Palantir format):
+curl -X GET "https://demo.discoverydataservice.net:8443/getfhirapi/api/v2/ontologies/nhs/objects/patient/8010502928" -H "Authorization: Bearer <TOKEN>"
+
+# Get FHIR record (raw FHIR Bundle in Palantir envelope):
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/objects/fhirrecord/8010502928"
+  -H "Authorization: Bearer <jwt-token>"
+
+# List object types:
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/object-types" -H "Authorization: Bearer <jwt-token>"
+
+# Get patient object (flattened Palantir format):
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/objects/patient/8010502928"
+  -H "Authorization: Bearer <jwt-token>"
+
+# Get patient type metadata:
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/object-types/patient"
+  -H "Authorization: Bearer <jwt-token>"
+
+# Get fhirrecord type metadata:
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/object-types/fhirrecord"
+  -H "Authorization: Bearer <jwt-token>"
+
+# Select specific properties (patient only):
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/objects/patient/8010502928?select=firstName&select=lastName&select=gender"
+  -H "Authorization: Bearer <jwt-token>"
+
+# Exclude RID:
+curl -X GET "https://demo.discoverydataservice.net:8443/fhirAPI/api/v2/ontologies/nhs/objects/fhirrecord/8010502928?excludeRid=true"
+  -H "Authorization: Bearer <jwt-token>"
+V2 API GetFHIR - formats (2026-12-08)
+# FHIR JSON in, FHIR XML out (_format wins over Accept; Accept: application/fhir+xml works too).
+# Only STU3 is served: "Accept: application/fhir+json; fhirVersion=4.0" gets 406.
+curl -X POST "https://<host>/getrecord/patient/\$getstructuredrecord?_format=xml" -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/fhir+json" -H "Accept: application/fhir+xml" \
+  -d '{"resourceType":"Parameters","parameter":[{"name":"patientNHSNumber","valueIdentifier":{"system":"https://fhir.hl7.org.uk/Id/nhs-number","value":"8010502928"}}]}'
+
+# XML request
+curl -X POST "https://<host>/getrecord/patient/\$getstructuredrecord" -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/fhir+xml" -H "Accept: application/fhir+json" \
+  -d '<Parameters xmlns="http://hl7.org/fhir"><parameter><name value="patientNHSNumber"/><valueIdentifier><system value="https://fhir.hl7.org.uk/Id/nhs-number"/><value value="8010502928"/></valueIdentifier></parameter></Parameters>'
+
+V2 API GetFHIR - FHIR R4 / UK Core (2026-12-08)
+# Ask for R4 with fhirVersion=4.0 ...
+curl -X POST "https://<host>/getrecord/patient/\$getstructuredrecord" -H "Authorization: Bearer <TOKEN>"   -H "Content-Type: application/fhir+json" -H "Accept: application/fhir+json; fhirVersion=4.0"   -d '{"resourceType":"Parameters","parameter":[{"name":"patientNHSNumber","valueIdentifier":{"system":"https://fhir.hl7.org.uk/Id/nhs-number","value":"8010502928"}}]}'
+
+# ... or use the R4 path (always R4; "fhirVersion=3.0" there gets 406)
+curl -X POST "https://<host>/getrecord/R4/patient/\$getstructuredrecord" -H "Authorization: Bearer <TOKEN>"   -H "Content-Type: application/fhir+json"   -d '{"resourceType":"Parameters","parameter":[{"name":"patientNHSNumber","valueIdentifier":{"system":"https://fhir.hl7.org.uk/Id/nhs-number","value":"8010502928"}}]}'

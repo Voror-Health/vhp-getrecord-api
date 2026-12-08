@@ -1,0 +1,14 @@
+{
+  "resourceType" : "Medication",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-Medication-1" ]
+  },
+  "code" : {
+    "coding" : [ {
+      "system" : "https://dmd.nhs.uk",
+      "code" : "325278007",
+      "display" : "Metformin 500mg tablets"
+    } ]
+  }
+}

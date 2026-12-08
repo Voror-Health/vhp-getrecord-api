@@ -1,0 +1,17 @@
+{
+  "resourceType" : "Procedure",
+  "id" : "UUID-1",
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3401"
+  } ],
+  "status" : "completed",
+  "code" : {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "177302008",
+      "display" : "Excision of skin lesion"
+    } ]
+  },
+  "performedDateTime" : "2018-09-20T00:00:00+01:00"
+}

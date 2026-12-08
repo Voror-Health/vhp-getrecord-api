@@ -1,0 +1,17 @@
+{
+  "resourceType" : "Practitioner",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-Practitioner-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.nhs.uk/Id/sds-user-id"
+  }, {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "UUID-1"
+  } ],
+  "name" : [ {
+    "use" : "usual",
+    "family" : "Dr Amina Shah"
+  } ]
+}

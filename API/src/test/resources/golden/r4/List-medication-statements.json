@@ -1,0 +1,23 @@
+[ {
+  "resourceType" : "List",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-List" ]
+  },
+  "status" : "current",
+  "mode" : "snapshot",
+  "title" : "Medication List",
+  "code" : {
+    "coding" : [ {
+      "system" : "http://snomed.info/sct",
+      "code" : "933361000000108",
+      "display" : "Medications and medical devices"
+    } ]
+  },
+  "date" : "NOW",
+  "orderedBy" : {
+    "coding" : [ {
+      "system" : "http://hl7.org/fhir/list-order",
+      "code" : "event-date"
+    } ]
+  }
+} ]

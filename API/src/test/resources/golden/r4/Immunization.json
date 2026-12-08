@@ -1,0 +1,27 @@
+[ {
+  "resourceType" : "Immunization",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-Immunization" ]
+  },
+  "extension" : [ {
+    "url" : "https://fhir.hl7.org.uk/StructureDefinition/Extension-UKCore-VaccinationProcedure",
+    "valueCodeableConcept" : {
+      "coding" : [ {
+        "system" : "http://snomed.info/sct",
+        "code" : "86198006",
+        "display" : "Influenza vaccination"
+      } ]
+    }
+  } ],
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3101"
+  } ],
+  "status" : "completed",
+  "vaccineCode" : {
+    "text" : "Influenza vaccination"
+  },
+  "occurrenceDateTime" : "2021-10-12T00:00:00+01:00",
+  "recorded" : "2021-10-12T00:00:00+01:00"
+} ]

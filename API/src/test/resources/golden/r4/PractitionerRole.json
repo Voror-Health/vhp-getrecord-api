@@ -1,0 +1,18 @@
+[ {
+  "resourceType" : "PractitionerRole",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/StructureDefinition/UKCore-PractitionerRole" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "5001"
+  } ],
+  "code" : [ {
+    "coding" : [ {
+      "system" : "https://fhir.hl7.org.uk/STU3/CodeSystem/CareConnect-SDSJobRoleName-1",
+      "code" : "R0260",
+      "display" : "General Medical Practitioner"
+    } ]
+  } ]
+} ]

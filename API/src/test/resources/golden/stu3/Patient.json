@@ -1,0 +1,73 @@
+{
+  "resourceType" : "Patient",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-Patient-1" ]
+  },
+  "extension" : [ {
+    "url" : "https://fhir.hl7.org.uk/STU3/StructureDefinition/Extension-CareConnect-ReligiousAffiliation-1",
+    "valueCodeableConcept" : {
+      "coding" : [ {
+        "system" : "https://fhir.hl7.org.uk/STU3/ValueSet/CareConnect-ReligiousAffiliation-1",
+        "code" : "1020",
+        "display" : "Church of England"
+      } ]
+    }
+  }, {
+    "url" : "https://fhir.hl7.org.uk/STU3/StructureDefinition/Extension-CareConnect-EthnicCategory-1",
+    "valueCodeableConcept" : {
+      "coding" : [ {
+        "system" : "https://fhir.hl7.org.uk/STU3/ValueSet/CareConnect-EthnicCategory-1",
+        "display" : "White British"
+      } ]
+    }
+  }, {
+    "url" : "https://fhir.hl7.org.uk/STU3/StructureDefinition/Extension-CareConnect-RegistrationDetails-1",
+    "extension" : [ {
+      "url" : "registrationPeriod",
+      "valuePeriod" : {
+        "start" : "2010-01-15T00:00:00+00:00"
+      }
+    } ]
+  } ],
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "1001"
+  }, {
+    "system" : "https://fhir.nhs.uk/Id/nhs-number",
+    "value" : "9434765919"
+  } ],
+  "name" : [ {
+    "family" : "TESTPATIENT",
+    "given" : [ "ALEX" ],
+    "prefix" : [ "Ms" ]
+  } ],
+  "telecom" : [ {
+    "system" : "phone",
+    "value" : "07700 900123",
+    "use" : "mobile"
+  }, {
+    "system" : "phone",
+    "value" : "020 7946 0000",
+    "use" : "work"
+  }, {
+    "system" : "email",
+    "value" : "test.patient@example.com",
+    "use" : "home"
+  } ],
+  "birthDate" : "1950-12-14",
+  "address" : [ {
+    "line" : [ "1 Test Street", "Flat 2" ],
+    "city" : "London",
+    "postalCode" : "E1 6AN"
+  } ],
+  "communication" : [ {
+    "language" : {
+      "coding" : [ {
+        "system" : "http://hl7.org/fhir/language",
+        "code" : "en",
+        "display" : "English"
+      } ]
+    }
+  } ]
+}

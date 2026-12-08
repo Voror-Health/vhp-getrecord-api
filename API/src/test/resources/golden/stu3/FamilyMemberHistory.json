@@ -1,0 +1,22 @@
+{
+  "resourceType" : "FamilyMemberHistory",
+  "id" : "UUID-1",
+  "meta" : {
+    "profile" : [ "https://fhir.hl7.org.uk/STU3/StructureDefinition/CareConnect-FamilyMemberHistory-1" ]
+  },
+  "identifier" : [ {
+    "system" : "https://fhir.hl7.org.uk/Id/dds",
+    "value" : "3501"
+  } ],
+  "status" : "completed",
+  "date" : "2016-11-03T00:00:00+00:00",
+  "condition" : [ {
+    "code" : {
+      "coding" : [ {
+        "system" : "http://snomed.info/sct",
+        "code" : "160303001",
+        "display" : "Family history of diabetes mellitus"
+      } ]
+    }
+  } ]
+}
